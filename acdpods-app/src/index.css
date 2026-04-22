@@ -1,0 +1,62 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Jost:wght@300;400;500;600&display=swap');
+
+@theme {
+  --color-gold: #C9A96E;
+  --color-dark: #080808;
+  --color-cream: #EDE9E3;
+  --font-serif: 'Cormorant Garamond', serif;
+  --font-sans: 'Jost', sans-serif;
+}
+
+body {
+  margin: 0; padding: 0;
+  background-color: #080808; color: #EDE9E3;
+  font-family: 'Jost', sans-serif;
+  overflow-x: hidden; scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+::-webkit-scrollbar { width: 0; height: 0; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fadeUp { animation: fadeUp 1s ease-out forwards; opacity: 0; }
+.animate-fadeIn { animation: fadeIn 1.2s ease-out forwards; opacity: 0; }
+
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+
+.hover-lift { transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease; }
+.hover-lift:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+
+.amenity-card { transition: border-color 0.3s ease, background 0.3s ease; border-bottom: 2px solid transparent; }
+.amenity-card:hover { border-bottom-color: #C9A96E; background: rgba(201, 169, 110, 0.05); }
+
+.nav-scrolled { background: rgba(8,8,8,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(201,169,110,0.1); padding-top: 1rem; padding-bottom: 1rem; }
+
+.input-gold { background: transparent; border: 1px solid rgba(237,233,227,0.2); color: #EDE9E3; padding: 12px 16px; outline: none; transition: border-color 0.3s; font-family: 'Jost', sans-serif; }
+.input-gold:focus { border-color: #C9A96E; }
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+@media (min-width: 768px) {
+  .gallery-grid {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 300px);
+  }
+  .gallery-item-1 { grid-column: span 2; grid-row: span 2; }
+}
